@@ -5,11 +5,12 @@ PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 
-SELECT DISTINCT ?entity ?label ?date
+SELECT DISTINCT ?ID ?label ?date
 FROM <http://purl.obolibrary.org/obo/merged/UBERON>
 WHERE {
   ?entity oboInOwl:inSubset <http://purl.obolibrary.org/obo/uberon/core#added_by_HRA> .
+  BIND(COALESCE(IF(CONTAINS(STR(?entity), "/obo/"), STRAFTER(STR(?entity), "/obo/"), ?entity))  AS ?ID)
   OPTIONAL { ?entity rdfs:label ?label . }
   OPTIONAL { ?entity dcterms:date ?date . }
 }
-ORDER BY ?entity
+ORDER BY ?ID
